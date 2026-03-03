@@ -1,0 +1,346 @@
+/* ===========================
+   VARIABLES GLOBALES
+=========================== */
+:root {
+    --bg-base: #0d1117; /* Fondo oscuro profundo */
+    --bg-accent: #161b22; /* Para cards y secciones */
+    --text-primary: #f0f6fc; /* Texto principal */
+    --text-secondary: #c9d1d9; /* Texto secundario */
+    --accent: #4ade80; /* Verde moderno */
+    --hover-accent: #22c55e; /* Verde al hover */
+    --nav-bg: rgba(13,17,23,0.85); /* Navbar translúcida */
+    --card-bg: rgba(22,27,34,0.85); /* Fondo de cards */
+    --border-card: rgba(74,222,128,0.3); /* Borde de cards */
+    --font-main: 'Inter', sans-serif;
+    --font-mono: 'Fira Code', monospace;
+    --transition: 0.3s ease-in-out;
+}
+
+/* ===========================
+   RESET Y BODY
+=========================== */
+body {
+    font-family: var(--font-main);
+    color: var(--text-primary);
+    background-color: var(--bg-base);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* ===========================
+   FONDO ANIMADO
+=========================== */
+#dynamic-bg {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background: linear-gradient(135deg, #0d1117, #161b22);
+    animation: bgShift 30s infinite alternate;
+}
+
+@keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+#dynamic-bg {
+    background-size: 400% 400%;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    transition: background var(--transition);
+}
+
+.navbar:hover {
+    background: rgba(13,17,23,0.95);
+}
+
+
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 14px;
+    position: relative;
+    transition: color var(--transition);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background-color: var(--accent);
+    transition: width var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--hover-accent);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ===========================
+   HERO
+=========================== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 15vh;
+    gap: 20px;
+}
+
+.name {
+    font-size: clamp(48px, 7vw, 90px);
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+/* ===========================
+   HERO / Subtítulo con efecto de escritura
+=========================== */
+.subtitle {
+    text-shadow:
+    1px 1px 1px #0c0b5d,
+    2px 2px 2px #00a2ff,
+    7px 3px 2px #4f0d50;
+   
+    
+    font-size: clamp(20px, 4vw, 40px);
+    margin-bottom: 25px;
+    color: var(--text-primary);
+    overflow: hidden;          /* Necesario para el efecto de "escritura" */
+    white-space: nowrap;       /* Que todo el texto quede en una línea */
+    border-right: 3px solid var(--accent); /* Cursor parpadeante */
+    width: max-content;
+    animation: typing 3s steps(12) 1 forwards, blink 0.7s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 44%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+.hero-slogan {
+    font-size: 16px;
+    color: var(--text-secondary);
+    opacity: 0.85;
+    max-width: 600px;
+}
+
+/* ===========================
+   EXPERTISE / SKILLS
+=========================== */
+.expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.expert-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid var(--border-card);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.expert-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.expert-title {
+    font-weight: 800;
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: var(--accent);
+}
+
+.expert-desc {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+/* ===========================
+   CV
+=========================== */
+.cv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.cv-item {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--border-card);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cv-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+}
+
+/* ===========================
+   PROYECTOS
+=========================== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.project-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+    border: 1px solid var(--border-card);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.project-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* ===========================
+   BOTONES Y LINKS
+=========================== */
+footer{
+    justify-content: center;
+}
+a.footer-action {
+    display: inline-block;
+    padding: 8px 15px;
+    background: var(--accent);
+    color: #000;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background var(--transition);
+}
+
+a.footer-action:hover {
+    background: var(--hover-accent);
+    color: #fff;
+}
+
+
+/*==============
+    OTRAS COSAS
+==============*/
+section::before {
+    content: "";
+    display: block;
+    height: 80px; /* Altura de tu navbar */
+    margin-top: -80px; /* Negativo para no mover visualmente */
+    visibility: hidden;
+}
+
+.name {
+    text-shadow: 
+        0 0 5px #a4ff6f,
+        0 0 10px #2cc978,
+        0 0 15px #19a68f,
+        0 0 20px #2bdf70,
+        0 0 30px #286604;
+
+    position: relative;
+    display: inline-block;
+    color: var(--accent);
+    font-size: clamp(48px, 7vw, 90px);
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+/* Base de llamas estática */
+.name::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(90deg, #00ff88, #7176b2, #157d53, #1dd44b);
+    filter: blur(12px);
+    opacity: 0.8;
+    z-index: -1;
+}
+
+/* Contenedor de partículas */
+.name .fire-particle {
+    position: absolute;
+    bottom: 0;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, #fffc80 0%, #ff4200 70%, transparent 100%);
+    border-radius: 50%;
+    animation: rise 1.2s linear infinite;
+    opacity: 0.8;
+}
+
+/* Variación aleatoria de posición y tiempo */
+.name .fire-particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 1s; }
+.name .fire-particle:nth-child(2) { left: 25%; animation-delay: 0.2s; animation-duration: 1.3s; }
+.name .fire-particle:nth-child(3) { left: 40%; animation-delay: 0.4s; animation-duration: 1.1s; }
+.name .fire-particle:nth-child(4) { left: 55%; animation-delay: 0.1s; animation-duration: 1.4s; }
+.name .fire-particle:nth-child(5) { left: 70%; animation-delay: 0.3s; animation-duration: 1.2s; }
+.name .fire-particle:nth-child(6) { left: 85%; animation-delay: 0

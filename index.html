@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Fondo animado -->
+    <div id="dynamic-bg"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">MI_PORTFOLIO<span class="dot">.</span></div>
+        </div>
+        <ul class="nav-links">
+            <li><span class="nav-num">01</span><a href="#inicio">// inicio</a></li>
+            <li><span class="nav-num">02</span><a href="#sobre-mi">// sobre_mi</a></li>
+            <li><span class="nav-num">03</span><a href="#skills">// skills</a></li>
+            <li><span class="nav-num">04</span><a href="#cv">// cv</a></li>
+            <li><span class="nav-num">05</span><a href="#proyectos">// proyectos</a></li>
+            <li><span class="nav-num">06</span><a href="#temario">// proximamente</a></li>
+        </ul>
+        <div class="nav-right">
+            
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero">
+        <h1 class="name">FRAN CUERDA GARCIA</h1>
+        <h2 class="subtitle">- <span id="typing-text">Desarrollador Multiplataforma</span> -</h2>
+        <p class="hero-slogan">Creando soluciones digitales confiables y funcionales. Enfocado en desarrollo de aplicaciones, web y sistemas.</p>
+        <a href="#sobre-mi" class="scroll-down-link">
+            <div class="circle-arrow">↓</div>
+        </a>
+    </section>
+
+    <!-- Sobre mí -->
+    <section id="sobre-mi" class="container">
+        <h3 class="section-title"><span>02.</span> Sobre Mí</h3>
+        <div class="content-box">
+            <p>
+            Soy Fran, estudiante de <strong>Desarrollo de Aplicaciones Multiplataforma (DAM)</strong> en primer año, 
+            con formación previa en <strong>Sistemas Microinformáticos y Redes (SMR)</strong>. 
+            Me interesa el desarrollo de software profesional, desde aplicaciones móviles hasta soluciones web. 
+            Durante mi formación, he trabajado en proyectos prácticos que incluyen programación en Java, 
+            manejo de bases de datos y administración de sistemas. 
+            Mi enfoque es aprender y aplicar buenas prácticas de desarrollo, escritura de código limpio y soluciones eficientes. 
+            También me apasiona explorar nuevas tecnologías y mejorar continuamente mis habilidades técnicas.
+            </p>
+            
+        </div>
+    </section>
+
+   <!-- Skills / Expertise -->
+<section id="skills" class="container">
+    <h3 class="section-title"><span>03.</span> Mis Skills</h3>
+    <div class="expertise-grid">
+        <div class="expert-card">
+            <div class="expert-header">
+                <div class="icon-expert">💻</div>
+                <h4 class="expert-title underline-pink">Backend</h4>
+            </div>
+            <div class="code-tag">&lt;&gt;</div>
+            <p class="expert-desc">Java, SQL</p>
+            <div class="code-tag">&lt;/&gt;</div>
+        </div>
+
+        <div class="expert-card">
+            <div class="expert-header">
+                <div class="icon-expert">🎨</div>
+                <h4 class="expert-title underline-blue">Frontend</h4>
+            </div>
+            <div class="code-tag">&lt;&gt;</div>
+            <p class="expert-desc">HTML5, CSS3, React, GSAP</p>
+            <div class="code-tag">&lt;/&gt;</div>
+        </div>
+
+        <div class="expert-card">
+            <div class="expert-header">
+                <div class="icon-expert">🛠️</div>
+                <h4 class="expert-title underline-purple">Herramientas</h4>
+            </div>
+            <div class="code-tag">&lt;&gt;</div>
+            <p class="expert-desc">Git, GitHub, VSCode</p>
+            <div class="code-tag">&lt;/&gt;</div>
+        </div>
+
+        <div class="expert-card">
+            <div class="expert-header">
+                <div class="icon-expert">📱</div>
+                <h4 class="expert-title underline-orange">Móvil</h4>
+            </div>
+            <div class="code-tag">&lt;&gt;</div>
+            <p class="expert-desc">Android, iOS</p>
+            <div class="code-tag">&lt;/&gt;</div>
+        </div>
+    </div>
+</section>
+
+    <!-- CV -->
+    <section id="cv" class="container">
+        <h3 class="section-title"><span>04.</span> CV</h3>
+        <div class="cv-grid">
+            <div class="cv-item">
+                <h4>Formación Académica</h4>
+                <ul class="education-list">
+                    <li>ESO - Completada</li>
+                    <li>Grado Medio en SMR - Titulación obtenida</li>
+                    <li>Grado Superior en DAM - Actualmente cursando</li>
+                </ul>
+            </div>
+            <div class="cv-item">
+                <h4>Experiencia laboral</h4>
+                <ul class="tech-list">
+                    <li>3 Meses de Practicas en Expertic</li>
+                    <li>1 Mes de Practicas en STE</li>
+                </ul>
+            </div>
+            <div class="cv-item">
+                <h4>Idiomas</h4>
+                <p>Español - Nativo</p>
+                <p>Inglés - B2</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="container">
+        <h3 class="section-title"><span>05.</span> Proyectos</h3>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://img.freepik.com/vector-gratis/fondo-poligonal-realista_23-2148909797.jpg?semt=ais_user_personalization&w=740&q=80" alt="Proyecto 1">
+                </div>
+                <div class="project-content">
+                    <h4>DAYHIVE</h4>
+                    <p class="project-cat">Primera aplicacion para movil creada en VSC</p>
+                    <a href="https://github.com/FranciscoJCG31/Calendario-Agenda" class="footer-action">Ver Repositorio</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/000/517/117/small/abstract-colorful-lines-background.jpg" alt="Proyecto 2">
+                </div>
+                <div class="project-content">
+                    <h4>ARTFLOW</h4>
+                    <p class="project-cat">Se basa en una aplicacion para dibujar. incluyen Base de datos+pdf</p>
+                    <a href="https://github.com/FranciscoJCG31/ArtFlow" class="footer-action">Ver Repositorio</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="https://4kwallpapers.com/images/walls/thumbs_2t/16239.jpg" alt="Proyecto 2">
+                </div>
+                <div class="project-content">
+                    <h4>MagicAge</h4>
+                    <p class="project-cat">Lo q hace es adivinar tu edad con solo 6 cartas(Max edad 63)</p>
+                    <a href="https://github.com/FranciscoJCG31/MagicAge" class="footer-action">Ver Repositorio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>®Diseñado y desarrollado por Fran Cuerda García-2026®</p>
+        <p><a href="mailto:franciscojcd31@gmail.com">CONTACTO</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
